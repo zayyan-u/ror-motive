@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_11_17_101201) do
+ActiveRecord::Schema[8.1].define(version: 2025_11_18_075131) do
   create_table "drivers", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "license_no"
@@ -25,6 +25,8 @@ ActiveRecord::Schema[8.1].define(version: 2025_11_17_101201) do
     t.datetime "timestamp"
     t.datetime "updated_at", null: false
     t.integer "vehicle_id", null: false
+    t.index ["timestamp"], name: "index_locations_on_timestamp"
+    t.index ["vehicle_id", "timestamp"], name: "index_locations_on_vehicle_id_and_timestamp"
     t.index ["vehicle_id"], name: "index_locations_on_vehicle_id"
   end
 
