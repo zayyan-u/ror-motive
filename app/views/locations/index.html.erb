@@ -1,0 +1,27 @@
+<h1>Locations</h1>
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Vehicle</th>
+    <th>Latitude</th>
+    <th>Longitude</th>
+    <th>Timestamp</th>
+    <th>Actions</th>
+  </tr>
+  <% @locations.each do |loc| %>
+    <tr>
+      <td><%= loc.id %></td>
+      <td><%= loc.vehicle_id %></td>
+      <td><%= loc.latitude %></td>
+      <td><%= loc.longitude %></td>
+      <td><%= loc.timestamp %></td>
+      <td>
+        <%= link_to 'Edit', edit_location_path(loc) %> |
+        <%= link_to 'Delete', location_path(loc), method: :delete, data: { confirm: "Are you sure?" } %>
+      </td>
+    </tr>
+  <% end %>
+</table>
+
+<%= link_to "Add New Location", new_location_path %>

@@ -1,0 +1,17 @@
+<h1>Location Details</h1>
+
+<p>
+  <strong>Vehicle:</strong> <%= @location.vehicle_id %>
+</p>
+<p>
+  <strong>Latitude:</strong> <%= @location.latitude %>
+</p>
+<p>
+  <strong>Longitude:</strong> <%= @location.longitude %>
+</p>
+<p>
+  <strong>Timestamp:</strong> <%= @location.timestamp %>
+</p>
+
+<%= link_to 'Edit', edit_location_path(@location) %> |
+<%= link_to 'Back', locations_path %>
