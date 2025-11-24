@@ -3,6 +3,7 @@ Rails.application.routes.draw do
   resources :vehicles
   resources :locations, only: [:create, :index] do
     collection do
+      post :batch_create
       get :report
     end
   end

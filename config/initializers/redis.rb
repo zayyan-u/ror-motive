@@ -1,1 +1,2 @@
-$redis = Redis.new(url: ENV.fetch("REDIS_URL") { "redis://localhost:6379/1" })
+# Redis connection is now handled by CacheService
+# This file is kept for backwards compatibility but CacheService should be used instead

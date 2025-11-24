@@ -1,4 +1,6 @@
 class VehiclesController < ApplicationController
+  include ErrorHandler
+
   before_action :set_vehicle, only: %i[ show edit update destroy ]
 
   # GET /vehicles or /vehicles.json
@@ -60,11 +62,11 @@ class VehiclesController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_vehicle
-      @vehicle = Vehicle.find(params.expect(:id))
+      @vehicle = Vehicle.find(params[:id])
     end
 
     # Only allow a list of trusted parameters through.
     def vehicle_params
-      params.expect(vehicle: [ :make, :model, :license_plate, :driver_id ])
+      params.require(:vehicle).permit(:make, :model, :license_plate, :driver_id)
     end
 end

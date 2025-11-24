@@ -1,4 +1,6 @@
 class DriversController < ApplicationController
+  include ErrorHandler
+
   before_action :set_driver, only: %i[ show edit update destroy ]
 
   # GET /drivers or /drivers.json
@@ -60,11 +62,11 @@ class DriversController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_driver
-      @driver = Driver.find(params.expect(:id))
+      @driver = Driver.find(params[:id])
     end
 
     # Only allow a list of trusted parameters through.
     def driver_params
-      params.expect(driver: [ :name, :license_no ])
+      params.require(:driver).permit(:name, :license_no)
     end
 end
